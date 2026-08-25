@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Bulk Multi-Prompt Launcher for ChatGPT",
+  "version": "1.2.0",
+  "description": "Launch prompts in separate ChatGPT tabs, download generated images, and close tabs after downloads complete.",
+  "permissions": ["tabs", "scripting", "activeTab", "storage", "downloads"],
+  "host_permissions": ["https://chatgpt.com/*"],
+  "action": {
+    "default_title": "Bulk Prompt Launcher",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
