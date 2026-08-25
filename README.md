@@ -1,0 +1,1 @@
+# Bulk--Prompt-Launcher-for-ChatGPT
